@@ -12,7 +12,8 @@ export default async function PiggyBanks() {
   const { data, error } = await supabase
     .from("bossorGeneral")
     .select("*")
-    .limit(1000);
+    .limit(1000)
+    .order("pengar_insamlat", { ascending: false });
   const piggyBankList = data as BossaGeneral[] | undefined;
   if (error || !piggyBankList) {
     return <h2>Error fetching piggy bank data</h2>;
